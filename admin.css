@@ -1,0 +1,83 @@
+/* admin.css — admin portal styles for General Store.
+   Sidebar layout, products table, forms. Shares the colour
+   tokens from style.css (loaded before this file). */
+
+body { background: var(--bg); }
+
+/* ---------- Auth screens (setup / login) ---------- */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; width: 100%; max-width: 420px; padding: 28px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+.auth-card .logo { color: var(--green); font-size: 24px; margin-bottom: 4px; }
+.auth-card h1 { font-size: 20px; margin-bottom: 4px; }
+.auth-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.auth-card .hint { font-size: 13px; color: var(--muted); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 10px 12px; margin-top: 14px; }
+
+/* ---------- Admin layout ---------- */
+.admin-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; background: #111827; color: #d1d5db; flex-shrink: 0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+.sidebar .brand { padding: 18px; font-size: 19px; font-weight: 800; color: #fff; border-bottom: 1px solid #374151; }
+.sidebar .brand span { color: #fde68a; }
+.sidebar nav { padding: 12px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.sidebar nav button { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: #d1d5db; text-align: left; padding: 11px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+.sidebar nav button:hover { background: #1f2937; color: #fff; }
+.sidebar nav button.active { background: var(--green); color: #fff; }
+.sidebar nav button .icon { width: 18px; height: 18px; }
+.sidebar .side-foot { padding: 12px; border-top: 1px solid #374151; display: flex; flex-direction: column; gap: 6px; }
+.sidebar .side-foot a, .sidebar .side-foot button { color: #9ca3af; font-size: 13px; background: none; border: 0; text-align: left; padding: 4px 6px; }
+.sidebar .side-foot a:hover, .sidebar .side-foot button:hover { color: #fff; }
+.admin-main { flex: 1; min-width: 0; padding: 24px; }
+.admin-main h1 { font-size: 22px; margin-bottom: 4px; }
+.admin-main .page-sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.admin-view { display: none; }
+.admin-view.active { display: block; }
+
+/* ---------- Dashboard cards ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.stat-card span { font-size: 13px; color: var(--muted); display: block; }
+.stat-card b { font-size: 26px; display: block; margin-top: 4px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 18px; }
+.panel h2 { font-size: 16px; margin-bottom: 12px; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+td img.thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+.pill.live { background: #dcfce7; color: #166534; }
+.pill.draft { background: #fef3c7; color: #92400e; }
+.pill.pending { background: #dbeafe; color: #1e40af; }
+.pill.done { background: #dcfce7; color: #166534; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+.btn:hover { background: #f3f4f6; }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.danger { color: #dc2626; border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.small { padding: 5px 9px; font-size: 12px; }
+
+/* ---------- Product form ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.upload-box { border: 2px dashed #d1d5db; border-radius: 8px; padding: 16px; text-align: center; background: #f9fafb; }
+.upload-box img { max-width: 100%; max-height: 220px; margin: 0 auto 10px; border-radius: 6px; object-fit: cover; }
+.upload-box p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.upload-box .btn { margin: 0 4px; }
+.upload-error { color: #dc2626; font-size: 13px; margin-top: 8px; display: none; }
+.upload-error.show { display: block; }
+.form-actions { display: flex; gap: 10px; margin-top: 18px; }
+.form-actions .btn { padding: 11px 20px; font-size: 14px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .admin-layout { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .sidebar nav { flex-direction: row; overflow-x: auto; }
+  .sidebar nav button { white-space: nowrap; }
+  .sidebar .side-foot { flex-direction: row; }
+}

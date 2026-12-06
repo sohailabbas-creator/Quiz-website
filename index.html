@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Store — Rozmarrah ki shopping, ab ghar baithe</title>
+  <meta name="description" content="General Store — groceries, electronics, home & kitchen, clothing, beauty, toys and more. Cash on Delivery available across Pakistan.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top strip -->
+  <div class="top-strip">
+    <div class="container">
+      <span>Cash on Delivery available</span>
+      <span class="right">Free delivery on orders over <b id="strip-free">Rs 3,000</b> &nbsp;·&nbsp; <a href="admin.html">Seller / Admin Login</a></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="index.html" id="logo-name">General <span>Store</span></a>
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="Search products — rice, earbuds, shoes..." aria-label="Search products">
+        <button type="button" id="search-btn">Search</button>
+      </div>
+      <div class="header-actions">
+        <a href="admin.html">Admin</a>
+        <button type="button" class="cart-btn" id="cart-open">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Cart <span id="cart-total-label">Rs 0</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category nav -->
+  <nav class="cat-nav" aria-label="Categories">
+    <div class="container" id="cat-nav"></div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Rozmarrah ki shopping, <em>ab ghar baithe</em></h1>
+          <p>Groceries, electronics, kapray, beauty aur bohat kuch — achi qeemat, Cash on Delivery aur tez delivery.</p>
+          <a class="hero-cta" href="#products">Shop Now</a>
+          <div class="hero-badges">
+            <span><b>Cash on Delivery</b></span>
+            <span><b>Free delivery</b> over Rs 3,000</span>
+            <span><b>Easy returns</b></span>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80"
+             alt="General Store — everyday shopping" onerror="GS.imgFallback(this,'G')">
+      </div>
+    </section>
+
+    <!-- Shop by category -->
+    <section class="section">
+      <div class="section-head"><h2>Shop by Category</h2></div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+      <div class="section-head">
+        <div>
+          <h2 id="products-title">Featured Products</h2>
+          <p id="products-count"></p>
+        </div>
+        <div class="toolbar">
+          <label for="sort-select">Sort:</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip">
+      <div class="trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        <div><b>Cash on Delivery</b><span>Pay when your order arrives</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <div><b>Fast Delivery</b><span>Rs 250, free over Rs 3,000</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div><b>Genuine Products</b><span>Checked quality, every time</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <div><b>Easy Returns</b><span>7-day easy return policy</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 id="footer-name">General Store</h4>
+        <p style="font-size:14px">Rozmarrah ki shopping, ab ghar baithe. Quality products at honest prices.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul id="footer-cats"></ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#products">All Products</a></li>
+          <li>Cash on Delivery</li>
+          <li>7-day Easy Returns</li>
+          <li><a href="admin.html">Seller / Admin Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li id="footer-phone">Phone: —</li>
+          <li id="footer-address">Address: —</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span id="year"></span> <span id="footer-name-2">General Store</span>. All rights reserved.</span>
+        <span>Cash on Delivery · Secure shopping</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your Cart</h3>
+      <button type="button" class="btn small" id="cart-close">Close cart</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Subtotal</span><span id="cart-subtotal">Rs 0</span></div>
+      <div class="total-row"><span>Delivery</span><span id="cart-delivery">Rs 250</span></div>
+      <div class="total-row grand"><span>Total</span><span id="cart-grand">Rs 0</span></div>
+      <p class="free-note" id="free-note"></p>
+      <button type="button" class="checkout-btn" id="checkout-open">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product detail modal -->
+  <div class="modal" id="detail-modal">
+    <div class="modal-backdrop" data-close="detail-modal"></div>
+    <div class="modal-box wide">
+      <button type="button" class="modal-close" data-close="detail-modal">✕</button>
+      <div class="detail-grid" id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-backdrop" data-close="checkout-modal"></div>
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="checkout-modal">✕</button>
+      <div id="checkout-form-wrap">
+        <h2 style="margin-bottom:4px">Checkout — Cash on Delivery</h2>
+        <p style="color:var(--muted);font-size:14px">Pay in cash when your order arrives.</p>
+        <form class="form" id="checkout-form">
+          <label for="co-name">Full name</label>
+          <input id="co-name" required placeholder="e.g. Ahmed Khan">
+          <label for="co-phone">Phone number</label>
+          <input id="co-phone" required placeholder="03xx-xxxxxxx" inputmode="tel">
+          <label for="co-address">Delivery address</label>
+          <textarea id="co-address" rows="3" required placeholder="House, street, area, city"></textarea>
+          <p class="total-row grand" style="margin-top:14px"><span>Total to pay</span><span id="checkout-total">Rs 0</span></p>
+          <p class="form-error" id="checkout-error"></p>
+          <button type="submit" class="btn-primary">Place Order (Cash on Delivery)</button>
+        </form>
+      </div>
+      <div id="checkout-success" class="success-box" style="display:none">
+        <div class="tick">
+          <svg class="icon" style="width:28px;height:28px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Order placed — shukriya!</h3>
+        <p>Order number: <b id="order-id"></b><br>Please keep cash ready. We will call you to confirm.</p>
+        <button type="button" class="btn primary" style="margin-top:14px" data-close="checkout-modal">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+</body>
+</html>

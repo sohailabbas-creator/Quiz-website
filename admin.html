@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — General Store</title>
+  <meta name="description" content="Admin portal for General Store — sign in and publish product listings.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <!-- ===== First-run setup ===== -->
+  <div class="auth-wrap" id="setup-view" style="display:none">
+    <div class="auth-card">
+      <div class="logo">General <span>Store</span></div>
+      <h1>Admin Account Banayein</h1>
+      <p class="sub">Pehli dafa apna admin email aur password banayein. Ye password kahin file mein save nahi hota.</p>
+      <form class="form" id="setup-form">
+        <label for="su-email">Admin email</label>
+        <input id="su-email" type="email" required placeholder="admin@example.com">
+        <label for="su-pass">Password (kam az kam 6 characters)</label>
+        <input id="su-pass" type="password" required minlength="6" placeholder="Apna password likhein">
+        <label for="su-pass2">Password dobara likhein</label>
+        <input id="su-pass2" type="password" required minlength="6" placeholder="Password confirm karein">
+        <p class="form-error" id="setup-error"></p>
+        <button type="submit" class="btn-primary">Create Admin Account</button>
+      </form>
+      <p class="hint">Password yaad rakhein — is ka koi default ya reset option nahi hai. Agar bhool jayein to browser ka localStorage clear kar ke dobara setup karna hoga.</p>
+      <p style="margin-top:12px;font-size:14px"><a href="index.html">← Store par wapas jayein</a></p>
+    </div>
+  </div>
+
+  <!-- ===== Login ===== -->
+  <div class="auth-wrap" id="login-view" style="display:none">
+    <div class="auth-card">
+      <div class="logo">General <span>Store</span></div>
+      <h1>Admin Sign In</h1>
+      <p class="sub">Apne admin account se sign in karein.</p>
+      <form class="form" id="login-form">
+        <label for="li-email">Email</label>
+        <input id="li-email" type="email" required placeholder="admin@example.com">
+        <label for="li-pass">Password</label>
+        <input id="li-pass" type="password" required placeholder="Password">
+        <p class="form-error" id="login-error"></p>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+      <p style="margin-top:12px;font-size:14px"><a href="index.html">← Store par wapas jayein</a></p>
+    </div>
+  </div>
+
+  <!-- ===== Admin app ===== -->
+  <div class="admin-layout" id="admin-view" style="display:none">
+    <aside class="sidebar">
+      <div class="brand">General <span>Store</span></div>
+      <nav>
+        <button type="button" data-view="dashboard" class="active">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard</button>
+        <button type="button" data-view="products">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          Products</button>
+        <button type="button" data-view="orders">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Orders</button>
+        <button type="button" data-view="settings">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings</button>
+      </nav>
+      <div class="side-foot">
+        <a href="index.html">View Store →</a>
+        <button type="button" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Dashboard -->
+      <section class="admin-view active" id="view-dashboard">
+        <h1>Dashboard</h1>
+        <p class="page-sub">Store ka haal — ek nazar mein.</p>
+        <div class="stat-grid">
+          <div class="stat-card"><span>Live Products</span><b id="stat-live">0</b></div>
+          <div class="stat-card"><span>Total Products</span><b id="stat-products">0</b></div>
+          <div class="stat-card"><span>Orders</span><b id="stat-orders">0</b></div>
+          <div class="stat-card"><span>Revenue</span><b id="stat-revenue">Rs 0</b></div>
+        </div>
+        <div class="panel">
+          <h2>Recent Orders</h2>
+          <div id="recent-orders"></div>
+        </div>
+        <div class="panel">
+          <h2>Quick Actions</h2>
+          <button type="button" class="btn primary" id="quick-add">+ Add New Product</button>
+          <button type="button" class="btn" id="quick-view-store">View Store</button>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="admin-view" id="view-products">
+        <h1>Products</h1>
+        <p class="page-sub">Publish karein to product storefront par live ho jata hai. Unpublish karein to chhup jata hai.</p>
+        <div style="margin-bottom:14px">
+          <button type="button" class="btn primary" id="add-product-btn">+ Add New Product</button>
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Product form -->
+      <section class="admin-view" id="view-product-form">
+        <h1 id="form-title">Add Product</h1>
+        <p class="page-sub">Photo upload karein — URL likhne ki zaroorat nahi.</p>
+        <div class="panel">
+          <form class="form" id="product-form">
+            <input type="hidden" id="pf-id">
+            <div class="form-grid">
+              <div>
+                <label for="pf-name">Product name *</label>
+                <input id="pf-name" required placeholder="e.g. Basmati Rice 5kg">
+              </div>
+              <div>
+                <label for="pf-category">Category *</label>
+                <select id="pf-category"></select>
+              </div>
+              <div>
+                <label for="pf-price">Price (Rs) *</label>
+                <input id="pf-price" type="number" min="1" required placeholder="e.g. 1450">
+              </div>
+              <div>
+                <label for="pf-old">Old price (Rs) — discount ke liye, optional</label>
+                <input id="pf-old" type="number" min="0" placeholder="e.g. 1650">
+              </div>
+              <div>
+                <label for="pf-stock">Stock *</label>
+                <input id="pf-stock" type="number" min="0" required placeholder="e.g. 40">
+              </div>
+              <div>
+                <label>Product photo *</label>
+                <div class="upload-box">
+                  <img id="pf-preview" src="" alt="Product photo preview" style="display:none" onerror="GS.imgFallback(this,'P')">
+                  <p id="pf-upload-text">JPG, PNG, WebP ya GIF — max 6 MB</p>
+                  <input type="file" id="pf-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+                  <button type="button" class="btn" id="pf-choose">Choose Photo</button>
+                  <button type="button" class="btn danger" id="pf-remove" style="display:none">Remove</button>
+                  <p class="upload-error" id="pf-upload-error"></p>
+                </div>
+              </div>
+              <div class="full">
+                <label for="pf-desc">Description</label>
+                <textarea id="pf-desc" rows="3" placeholder="Product ke baare mein mukhtasar tafseel..."></textarea>
+              </div>
+              <div class="full">
+                <label><input type="checkbox" id="pf-published" checked style="width:auto"> Publish karein (storefront par dikhayein)</label>
+              </div>
+            </div>
+            <p class="form-error" id="pf-error"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="pf-save">Save Product</button>
+              <button type="button" class="btn" id="pf-cancel">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Orders -->
+      <section class="admin-view" id="view-orders">
+        <h1>Orders</h1>
+        <p class="page-sub">Customers ke Cash on Delivery orders.</p>
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="admin-view" id="view-settings">
+        <h1>Store Settings</h1>
+        <p class="page-sub">Ye settings storefront par foran dikhne lagti hain.</p>
+        <div class="panel">
+          <form class="form" id="settings-form">
+            <div class="form-grid">
+              <div>
+                <label for="st-name">Store name</label>
+                <input id="st-name" placeholder="General Store">
+              </div>
+              <div>
+                <label for="st-phone">Phone number</label>
+                <input id="st-phone" placeholder="03xx-xxxxxxx">
+              </div>
+              <div class="full">
+                <label for="st-address">Address</label>
+                <input id="st-address" placeholder="Shop address">
+              </div>
+              <div>
+                <label for="st-delivery">Delivery charge (Rs)</label>
+                <input id="st-delivery" type="number" min="0" placeholder="250">
+              </div>
+              <div>
+                <label for="st-free">Free delivery over (Rs)</label>
+                <input id="st-free" type="number" min="0" placeholder="3000">
+              </div>
+            </div>
+            <p class="form-error" id="st-error"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Save Settings</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Change Admin Password</h2>
+          <form class="form" id="password-form">
+            <label for="pw-old">Current password</label>
+            <input id="pw-old" type="password" required>
+            <label for="pw-new">New password (kam az kam 6 characters)</label>
+            <input id="pw-new" type="password" required minlength="6">
+            <p class="form-error" id="pw-error"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Change Password</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Backup / Reset</h2>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Data is browser mein save hota hai. Poori site ki zip backup ke liye is folder ko copy kar lein. Reset karne se sample products wapas aa jayenge aur admin account delete ho jayega.</p>
+          <button type="button" class="btn danger" id="reset-btn">Reset Store Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
